@@ -6,7 +6,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
     volumes:
-      - labdata:/var/lib/mysql          # persistence (named volume)
+      - labdata:/var/lib/mysql   # hna dah byb2a elpresistence elly hwa elvalue elnamed
     networks:
       - labnet
     healthcheck:
@@ -20,14 +20,14 @@ services:
     image: labapi
     container_name: labapi
     environment:
-      DB_HOST: labdb                    # service name = hostname on the network
+      DB_HOST: labdb    # dah elname bta3 elservice 
       DB_USER: root
       DB_PASSWORD: root
       DB_NAME: user_db
     ports:
       - "3000:3000"
     volumes:
-      - ./exports:/app/data             # bind mount: CSV appears in ./exports on your laptop
+      - ./exports:/app/data    # csv bttzhr b2a fel ./exports 3ndi 3allap
     depends_on:
       labdb:
         condition: service_healthy
@@ -44,9 +44,7 @@ services:
       - labapi
     networks:
       - labnet
-
 networks:
   labnet:
-
 volumes:
   labdata:
