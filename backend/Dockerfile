@@ -1,15 +1,11 @@
 FROM node:22-alpine
-
 WORKDIR /app
-
 COPY package*.json ./
 RUN npm install
 
 COPY . .
 
-# folder where server.js writes users_dump.csv (bind mounted by compose)
+# hna elfolder elly elserverjs byktb fih el user dump csv 
 RUN mkdir -p /app/data
-
 EXPOSE 3000
-
 CMD ["node", "server.js"]
